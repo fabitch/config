@@ -85,3 +85,4 @@ alias ll='ls --color -lah'
 # Appending Node 22 to PATH
 export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
 export PYENV_ROOT="$HOME/.pyenv"
+export SSH_AUTH_SOCK="/Users/fabian/.bitwarden-ssh-agent.sock"
