@@ -15,7 +15,7 @@ fi
 
 # Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
-source /usr/share/doc/fzf/examples/key-bindings.zsh
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # Add in Powerlevel10k
 zinit ice depth=1; zinit light romkatv/powerlevel10k
@@ -31,6 +31,26 @@ autoload -U compinit && compinit
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Ctrl+C: Fuzzy-find file or directory, preview with bat or tree
+function fzf_cd_with_preview() {
+  local target
+  target=$(find . -type f -o -type d 2>/dev/null | fzf --preview '
+    if [ -d {} ]; then
+      tree -C -L 2 {}
+    else
+      bat --style=numbers --color=always {} || cat {}
+    fi' --height=40% --layout=reverse --border) || return
+
+  if [[ -d "$target" ]]; then
+    cd "$target"
+  else
+    echo "$target"
+  fi
+}
+
+# Bind Ctrl+C to this function
+bindkey -s '^D' 'fzf_cd_with_preview\n'
 
 # Keybindings
 bindkey '^a' autosuggest-accept
@@ -54,8 +74,14 @@ setopt hist_find_no_dups
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+
+# Show tree preview for 'cd' using fzf-tab
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'tree -C -L 2 $realpath'
 
 # Aliases
 alias ls='ls --color'
 alias ll='ls --color -lah'
+
+# Appending Node 22 to PATH
+export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+export PYENV_ROOT="$HOME/.pyenv"
