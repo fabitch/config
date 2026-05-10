@@ -1,5 +1,5 @@
 [core]
-	excludefile = ~/.gitignore_global
+	excludesfile = ~/.gitignore_global
 [user]
 	name = Fabian
 	email = fabian.s.dill@gmail.com
