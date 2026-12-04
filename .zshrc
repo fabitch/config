@@ -93,3 +93,6 @@ export NVM_DIR="$HOME/.nvm"
 
 # Disabling swap files for sops
 export SOPS_EDITOR="vim -n -i NONE"
+
+# Disabling claude code copy on mouse highlight
+export CLAUDE_CODE_DISABLE_MOUSE=1
